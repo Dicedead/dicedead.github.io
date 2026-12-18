@@ -31,18 +31,27 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Sized to 100lvh + vertical bleed so iOS Safari's dynamic toolbar & notch never expose gaps */
+/* Desktop fixed background */
 body::before {
     content: "";
     position: fixed;
-    top: -60px;
-    left: 0;
-    right: 0;
-    height: calc(100vh + 120px);
-    height: calc(100lvh + 120px);
+    inset: 0;
     z-index: 0;
     background: #000 url("assets/background.jpg") center / cover no-repeat;
     pointer-events: none;
+}
+
+/* On mobile/touch devices (especially iOS Safari), render the background on the
+   root html canvas instead of position: fixed so the bottom toolbar/safe area
+   is always covered before scrolling. */
+@media (max-width: 768px), (hover: none) {
+    html {
+        background: #000 url("assets/background.jpg") center / cover no-repeat;
+    }
+
+    body::before {
+        display: none;
+    }
 }
 
 .content {
