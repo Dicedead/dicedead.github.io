@@ -1,88 +1,197 @@
-body {
-    font-family: -apple-system, BlinkMacSystemFont,
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont,
                  "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    max-width: 800px;
-    margin: 40px auto;
-    color: #111;
-    background-image: url("assets/background.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    font-size: 18px;
-    line-height: 1.7;
+    font-feature-settings: "liga" 1, "calt" 1;
 }
 
-h1, h2 {
-    font-weight: normal;
+@supports (font-variation-settings: normal) {
+    :root {
+        font-family: "InterVariable", "Inter", -apple-system, BlinkMacSystemFont,
+                     "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
 }
 
-h1 {
-    font-size: 2.2em;
+html {
+    background-color: #f4f5f7;
 }
 
-h2 {
-    font-size: 1.4em;
+body {
+    margin: 0;
+    padding: 40px 20px;
+    color: #1a1a1a;
+    background: transparent;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
 }
 
-a {
-    color: #0645ad;
-    text-decoration: none;
-}
-
-a:hover {
-    text-decoration: underline;
+/* Fixed pseudo-element avoids iOS Safari glitches with background-attachment: fixed */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: #f4f5f7 url("assets/background.jpg") center / cover no-repeat;
+    pointer-events: none;
 }
 
 .content {
-    background: rgba(255, 255, 255, 0.85);
-    padding: 30px;
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.76);
+    backdrop-filter: blur(10px) saturate(125%);
+    -webkit-backdrop-filter: blur(4px) saturate(125%);
+    padding: 38px 42px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .content {
+        background: rgba(255, 255, 255, 0.90);
+    }
 }
 
 .header-top {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 25px;
+    gap: 28px;
 }
 
 .header-text {
     flex: 1;
 }
 
-.header-text h1 {
-    margin-top: 0;
+h1 {
+    font-size: 2.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0 0 10px 0;
+}
+
+.affiliation {
+    margin: 0;
+    color: #2b2b2b;
 }
 
 .profile-pic {
-    width: 150px;
+    width: 145px;
+    height: auto;
+    border-radius: 8px;
     flex-shrink: 0;
+    display: block;
 }
 
-@media (max-width: 768px) {
-    .content {
-        padding: 20px;
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 20px 0 8px;
+}
+
+.sep {
+    color: #666;
+    user-select: none;
+}
+
+h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 1.75em 0 0.65em;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2b2b2b;
+    margin: 1em 0 0.35em;
+}
+
+p {
+    margin: 0.6em 0;
+}
+
+ul {
+    margin: 0.45em 0 0.9em;
+    padding-left: 1.35em;
+}
+
+li + li {
+    margin-top: 0.55em;
+}
+
+a {
+    color: #0842a0;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+a:focus-visible {
+    outline: 2px solid #0842a0;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.site-footer {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.site-footer img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 16px 12px;
+        font-size: 16px;
     }
 
-    body {
-        font-size: 20px;
+    .content {
+        padding: 24px 20px;
+        border-radius: 8px;
     }
 
     h1 {
-        font-size: 2.4em;
+        font-size: 1.75rem;
     }
 
     h2 {
-        font-size: 1.6em;
+        font-size: 1.2rem;
     }
 
     .header-top {
-        flex-direction: column;
+        flex-direction: column-reverse;
         align-items: center;
-        gap: 15px;
+        text-align: center;
+        gap: 16px;
     }
 
     .profile-pic {
-        margin-bottom: 10px;
+        width: 130px;
+    }
+
+    .links {
+        justify-content: center;
     }
 }
