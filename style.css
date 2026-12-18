@@ -39,10 +39,24 @@ a:hover {
     padding: 30px;
 }
 
+.header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.header-text {
+    flex: 1;
+}
+
+.header-text h1 {
+    margin-top: 0;
+}
+
 .profile-pic {
-    float: right;
     width: 150px;
-    margin: 0 0 15px 25px;
+    flex-shrink: 0;
 }
 
 @media (max-width: 768px) {
@@ -62,9 +76,13 @@ a:hover {
         font-size: 1.6em;
     }
 
+    .header-top {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
     .profile-pic {
-        float: none;
-        display: block;
-        margin: 0 auto 20px auto;
+        margin-bottom: 10px;
     }
 }
